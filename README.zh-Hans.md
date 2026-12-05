@@ -12,6 +12,10 @@ ReelSluice 是运行在本机的命令行工具，可以把有权保存的 HLS �
 
 [下载 Apple 芯片版](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [桌面使用指南](https://wchklaus97.github.io/reelsluice/docs/desktop.html#简体中文) · [桌面源代码](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
+## 支持的平台
+
+[已验证的流媒体来源和操作系统](https://wchklaus97.github.io/reelsluice/docs/compatibility.html#简体中文) · [Apple 和 Mux 捕获演示](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+
 ## 视频演示
 
 [桌面捕获演示](https://wchklaus97.github.io/reelsluice/docs/demos.html#desktop-demo) · 保存本地 HLS 视频并生成清单。

@@ -7,7 +7,17 @@ title: ReelSluice demos
 
 # ReelSluice demos
 
-Both demos use a locally generated test stream. The second demo reads the manifest produced in the first.
+## Apple and Mux capture {#platform-demo}
+
+The desktop recording shows the Apple Developer Bip Bop sample going from a public HLS rendition URL to **Done** in the download queue. The CLI portion shows the verified result from saving the Mux-hosted hls.js test sample. To repeat the run, use the [Apple test rendition](https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8) in Downloads or pass the [Mux test rendition](https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8) to `reelsluice hls`.
+
+<video controls playsinline preload="metadata" width="100%" poster="{{ '/docs/demos/platform-poster.jpg' | relative_url }}">
+  <source src="{{ '/docs/demos/platform-demo.mp4' | relative_url }}" type="video/mp4">
+</video>
+
+[Open platform demo MP4]({{ '/docs/demos/platform-demo.mp4' | relative_url }}) · [See tested platforms](compatibility.md)
+
+The desktop and MCP demos below use a locally generated test stream. The MCP demo reads the manifest produced by the desktop capture.
 
 ## Desktop capture {#desktop-demo}
 

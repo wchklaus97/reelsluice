@@ -8,7 +8,15 @@ ReelSluice is a local command-line tool for saving authorized HLS streams (`.m3u
 
 [Download for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [Desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html) · [Desktop source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
+## Platform compatibility
+
+[Verified streaming sources and operating systems](https://wchklaus97.github.io/reelsluice/docs/compatibility.html) · [Apple and Mux capture demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+
 ## Watch the demos
+
+[![Play the Apple and Mux capture demo](docs/demos/platform-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+
+[Platform demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · Save public HLS samples from Apple and Mux.
 
 [![Play the desktop capture demo](docs/demos/desktop-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#desktop-demo)
 
