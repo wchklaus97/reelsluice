@@ -14,7 +14,12 @@ ReelSluice 是在本機執行的命令列工具，可將你有權儲存的 HLS �
 
 ## 支援的平台
 
-[已驗證的串流來源及作業系統](https://wchklaus97.github.io/reelsluice/docs/compatibility.html#繁體中文) · [Apple 及 Mux 擷取示範](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+**2 個公開串流來源已完成端對端驗證。**
+
+- [Apple Developer HLS](https://wchklaus97.github.io/reelsluice/docs/demos.html#apple-demo) · 觀看 Apple 擷取
+- [Mux-hosted hls.js](https://wchklaus97.github.io/reelsluice/docs/demos.html#mux-demo) · 觀看 Mux 擷取
+
+[查看播放清單測試及作業系統支援](https://wchklaus97.github.io/reelsluice/docs/compatibility.html#繁體中文)
 
 ## 影片示範
 

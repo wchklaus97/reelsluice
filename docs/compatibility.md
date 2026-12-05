@@ -5,14 +5,16 @@ title: ReelSluice compatibility
 
 # ReelSluice compatibility
 
-[Watch the platform demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · [Desktop guide](desktop.md)
+[Watch the individual platform recordings](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · [Desktop guide](desktop.md)
 
 ## Streaming sources
 
+**2 public streaming sources completed desktop capture to MP4 and ContentManifest.**
+
 | Source | What was verified | How to use it |
 | --- | --- | --- |
-| Apple Developer HLS examples | Saved the public 16:9 Bip Bop test rendition in ReelSluice Desktop | Paste the direct HLS rendition URL into Downloads. [Apple sample streams](https://developer.apple.com/streaming/examples/) |
-| Mux-hosted hls.js test stream | Saved the public Big Buck Bunny low-bitrate rendition with the ReelSluice CLI | Run `reelsluice hls "<playlist-url>" -o downloads/mux-test.mp4`. [hls.js basic usage sample](https://github.com/video-dev/hls.js/blob/master/demo/basic-usage.html) |
+| Apple Developer HLS examples | Saved the public 16:9 Bip Bop test rendition in ReelSluice Desktop. [Recording](https://wchklaus97.github.io/reelsluice/docs/demos.html#apple-demo) | Paste the direct HLS rendition URL into Downloads. [Apple sample streams](https://developer.apple.com/streaming/examples/) |
+| Mux-hosted hls.js test stream | Saved the public Big Buck Bunny low-bitrate rendition in ReelSluice Desktop and via the CLI. [Desktop recording](https://wchklaus97.github.io/reelsluice/docs/demos.html#mux-demo) | Run `reelsluice hls "<playlist-url>" -o downloads/mux-test.mp4`. [hls.js basic usage sample](https://github.com/video-dev/hls.js/blob/master/demo/basic-usage.html) |
 | Google Cloud Storage | Earlier playlist check passed on one public HLS fixture | Provide the direct HLS playlist for media you may save. |
 | Google Dynamic Ad Insertion | Earlier playlist check passed on a documented HLS sample | Treat this as a playlist-level result. |
 | Akamai CDN | Earlier playlist checks passed on selected public HLS endpoints | Treat this as endpoint-level evidence. |

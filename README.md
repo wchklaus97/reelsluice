@@ -8,15 +8,18 @@ ReelSluice is a local command-line tool for saving authorized HLS streams (`.m3u
 
 [Download for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [Desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html) · [Desktop source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
-## Platform compatibility
+## Verified streaming platforms
 
-[Verified streaming sources and operating systems](https://wchklaus97.github.io/reelsluice/docs/compatibility.html) · [Apple and Mux capture demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+**2 public streaming sources verified end to end in ReelSluice Desktop.**
 
-## Watch the demos
+| Platform | Verified capture | Recording |
+| --- | --- | --- |
+| Apple Developer HLS | Bip Bop sample → MP4 + ContentManifest | [Watch Apple capture](https://wchklaus97.github.io/reelsluice/docs/demos.html#apple-demo) |
+| Mux-hosted hls.js | Big Buck Bunny sample → MP4 + ContentManifest | [Watch Mux capture](https://wchklaus97.github.io/reelsluice/docs/demos.html#mux-demo) |
 
-[![Play the Apple and Mux capture demo](docs/demos/platform-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo)
+The count covers the public samples shown above. The [compatibility guide](https://wchklaus97.github.io/reelsluice/docs/compatibility.html) lists earlier playlist checks and operating system support.
 
-[Platform demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · Save public HLS samples from Apple and Mux.
+## Watch the workflow demos
 
 [![Play the desktop capture demo](docs/demos/desktop-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#desktop-demo)
 

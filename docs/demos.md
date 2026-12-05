@@ -7,15 +7,29 @@ title: ReelSluice demos
 
 # ReelSluice demos
 
-## Apple and Mux capture {#platform-demo}
+## Verified platform captures {#platform-demo}
 
-The desktop recording shows the Apple Developer Bip Bop sample going from a public HLS rendition URL to **Done** in the download queue. The CLI portion shows the verified result from saving the Mux-hosted hls.js test sample. To repeat the run, use the [Apple test rendition](https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8) in Downloads or pass the [Mux test rendition](https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8) to `reelsluice hls`.
+Two public streaming sources completed desktop capture. Each recording starts in Downloads and shows its own queue reaching **Done**. [See the full compatibility notes](compatibility.md).
 
-<video controls playsinline preload="metadata" width="100%" poster="{{ '/docs/demos/platform-poster.jpg' | relative_url }}">
-  <source src="{{ '/docs/demos/platform-demo.mp4' | relative_url }}" type="video/mp4">
+### Apple Developer Bip Bop {#apple-demo}
+
+ReelSluice Desktop saved the [Apple test rendition](https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8) as a 416 × 234 H.264/AAC MP4 and generated a ContentManifest.
+
+<video controls playsinline preload="metadata" width="100%" poster="{{ '/docs/demos/apple-poster.jpg' | relative_url }}">
+  <source src="{{ '/docs/demos/apple-demo.mp4' | relative_url }}" type="video/mp4">
 </video>
 
-[Open platform demo MP4]({{ '/docs/demos/platform-demo.mp4' | relative_url }}) · [See tested platforms](compatibility.md)
+[Open Apple demo MP4]({{ '/docs/demos/apple-demo.mp4' | relative_url }})
+
+### Mux-hosted hls.js sample {#mux-demo}
+
+ReelSluice Desktop saved the [Mux test rendition](https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8) as a 320 × 184 H.264/AAC MP4 and generated a ContentManifest.
+
+<video controls playsinline preload="metadata" width="100%" poster="{{ '/docs/demos/mux-poster.jpg' | relative_url }}">
+  <source src="{{ '/docs/demos/mux-demo.mp4' | relative_url }}" type="video/mp4">
+</video>
+
+[Open Mux demo MP4]({{ '/docs/demos/mux-demo.mp4' | relative_url }})
 
 The desktop and MCP demos below use a locally generated test stream. The MCP demo reads the manifest produced by the desktop capture.
 

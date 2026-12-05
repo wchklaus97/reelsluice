@@ -66,4 +66,5 @@ exports/
 # Reviewed demo videos linked from the README
 !/docs/demos/desktop-demo.mp4
 !/docs/demos/mcp-demo.mp4
-!/docs/demos/platform-demo.mp4
+!/docs/demos/apple-demo.mp4
+!/docs/demos/mux-demo.mp4
