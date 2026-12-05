@@ -4,7 +4,7 @@ layout: default
 
 # ReelSluice
 
-[English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文
+[English](https://wchklaus97.github.io/reelsluice/) · [简体中文](README.zh-Hans.md) · 繁體中文
 
 ReelSluice 是在本機執行的命令列工具，可將你有權儲存的 HLS 串流（`.m3u8`）儲存為 MP4，並為本機媒體建立 JSON 清單。專案包括 Rust 程式庫、本機代理和 MCP 伺服器。網站提供使用文件，擷取在你的電腦上執行。
 

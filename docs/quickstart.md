@@ -4,7 +4,7 @@ layout: default
 
 # Local HLS walkthrough / 本地演练 / 本機示範
 
-[English](../README.md) · [简体中文](../README.zh-Hans.md) · [繁體中文](../README.zh-Hant.md)
+[English](https://wchklaus97.github.io/reelsluice/) · [简体中文](../README.zh-Hans.md) · [繁體中文](../README.zh-Hant.md)
 
 Generate a two-second HLS test clip with FFmpeg. In the first terminal, start a local server. Requires Python 3 in addition to the tools in the installation guide.
 
