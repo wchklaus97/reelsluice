@@ -13,6 +13,13 @@
 !.env.example
 *.pem
 *.key
+*.p8
+*.p12
+*.pfx
+*.mobileprovision
+.netrc
+.npmrc
+credentials*.json
 cookies*.txt
 secrets/
 
