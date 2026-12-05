@@ -1,0 +1,8 @@
+title: Open HLS
+description: Capture authorized HLS streams and index local media
+theme: jekyll-theme-cayman
+exclude:
+  - Cargo.toml
+  - Cargo.lock
+  - crates
+  - src

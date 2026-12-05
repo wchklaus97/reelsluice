@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/open-hls-core", "."]
+
+[package]
+name = "open-hls"
+version = "0.1.1"
+edition = "2021"
+description = "Open HLS — HLS (m3u8) capture and download"
+license = "MIT"
+
+[dependencies]
+open-hls-core = { path = "crates/open-hls-core" }
+anyhow = "1"
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip", "brotli", "deflate", "stream", "cookies"] }
+clap = { version = "4", features = ["derive", "env"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"

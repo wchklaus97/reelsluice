@@ -1,0 +1,41 @@
+# Open HLS
+
+English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
+
+Open HLS is a local command-line tool for saving authorized HLS streams (`.m3u8`) as MP4 and creating JSON manifests for local media. It includes a Rust library, a loopback proxy and an MCP server. The documentation website is static. Capture runs on your computer.
+
+## Install
+
+Install stable [Rust](https://www.rust-lang.org/tools/install) and [FFmpeg](https://ffmpeg.org/download.html). On macOS, Homebrew users can run `brew install ffmpeg`. On Windows, install the required Rust toolchain and make sure `ffmpeg.exe` is on PATH.
+
+```sh
+git clone https://github.com/wchklaus97/open-hls.git
+cd open-hls
+cargo install --locked --path .
+open-hls --help
+ffmpeg -version
+```
+
+If your shell cannot find the executable, add Cargo's bin directory to PATH. It is usually `~/.cargo/bin` on macOS/Linux and `%USERPROFILE%\.cargo\bin` on Windows.
+
+## Capture and index media
+
+Replace the example URL with an HLS playlist you have permission to save. You can also supply a page containing an HLS URL in its HTML.
+
+```sh
+open-hls hls "https://example.com/master.m3u8" --resolve-only
+open-hls hls "https://example.com/master.m3u8" -o downloads/video.mp4
+open-hls ingest --from-file downloads/video.mp4
+```
+
+The last command writes `downloads/video.content-manifest.json` beside the video. It records information such as the local path, file size and provenance. Inspect the manifest before sharing it because it can include local paths and source URLs. If Captae or another browser tool has already saved the file, start with `ingest` and point it to that file.
+
+Use `--referer` when an authorized source requires its page URL. To use the built-in loopback proxy during capture, add `--via-proxy`. To start a standalone proxy, run `open-hls proxy --bind 127.0.0.1:3033`. Keep the proxy on loopback and avoid putting credentials or signed URLs in shared logs or shell history.
+
+## Connect an MCP client
+
+Configure a stdio MCP server with the absolute path to `open-hls` (or `open-hls.exe`) as the command and `["mcp", "--stdio"]` as the arguments. The tools are `capture_hls`, `proxy_status` and `get_manifest`.
+
+`get_manifest` can read an existing catalog's `meta/manifest.jsonl` by ID. For a standalone ContentManifest, store the file as `<content_id>.content-manifest.json` inside the directory passed as `catalog_root` and pass the ID emitted by `ingest`.
+
+See the [local walkthrough](docs/quickstart.md) for a capture using a test clip generated on your machine. See [LICENSE](LICENSE) for the source license. FFmpeg is installed separately.

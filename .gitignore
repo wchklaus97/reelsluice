@@ -1,0 +1,49 @@
+# Build, editor and OS files
+/target/
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+.agents/
+*.rs.bk
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*.txt
+secrets/
+
+# Generated and personal data
+downloads/
+catalogs/
+exports/
+*.part
+*.log
+*.content-manifest.json
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.ts
+*.zip
+*.tar.gz
+
+# Private Serre project material
+/config/
+/deploy/
+/desktop/
+/resources/bin/
+/scripts/
+/skills/
+/docs/data/
+/docs/ui-ux/
+/OVERNIGHT_PROGRESS.md
+
+# Static documentation and local smoke tests
+/_site/
+/.jekyll-cache/
+/.bundle/
+*.m3u8

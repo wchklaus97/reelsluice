@@ -1,0 +1,45 @@
+---
+layout: default
+---
+
+# Open HLS
+
+[English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文
+
+Open HLS 是在本機執行的命令列工具，可將你有權儲存的 HLS 串流（`.m3u8`）儲存為 MP4，並為本機媒體建立 JSON 清單。專案包括 Rust 程式庫、本機代理和 MCP 伺服器。網站提供使用文件，擷取在你的電腦上執行。
+
+## 安裝
+
+安裝穩定版 [Rust](https://www.rust-lang.org/tools/install) 和 [FFmpeg](https://ffmpeg.org/download.html)。macOS 使用者可透過 Homebrew 執行 `brew install ffmpeg`。Windows 使用者需安裝 Rust 所需的工具鏈，並將 `ffmpeg.exe` 加入 PATH。
+
+```sh
+git clone https://github.com/wchklaus97/open-hls.git
+cd open-hls
+cargo install --locked --path .
+open-hls --help
+ffmpeg -version
+```
+
+若找不到指令，請將 Cargo 的 bin 目錄加入 PATH。macOS/Linux 通常是 `~/.cargo/bin`，Windows 通常是 `%USERPROFILE%\.cargo\bin`。
+
+## 擷取影片並建立清單
+
+將範例網址換成你有權儲存的 HLS 播放清單，也可提供 HTML 含有 HLS 連結的網頁。
+
+```sh
+open-hls hls "https://example.com/master.m3u8" --resolve-only
+open-hls hls "https://example.com/master.m3u8" -o downloads/video.mp4
+open-hls ingest --from-file downloads/video.mp4
+```
+
+最後一項指令會在影片旁寫入 `downloads/video.content-manifest.json`，記錄本機路徑、檔案大小及來源等資料。分享前請確認清單中的本機路徑及來源網址。若已透過 Captae 或其他瀏覽器工具儲存檔案，直接以 `ingest` 匯入該檔案即可。
+
+來源需要指定網頁網址時，可用 `--referer`。加上 `--via-proxy` 可透過本機代理擷取，也可用 `open-hls proxy --bind 127.0.0.1:3033` 獨立啟動代理。代理應只監聽本機位址。請避免將憑證或簽署網址寫入共享紀錄或指令歷史。
+
+## 連接 MCP 用戶端
+
+將 `open-hls`（Windows 為 `open-hls.exe`）的絕對路徑設為 stdio 伺服器指令，參數為 `["mcp", "--stdio"]`。可用工具包括 `capture_hls`、`proxy_status` 和 `get_manifest`。
+
+`get_manifest` 可按 ID 讀取現有目錄中的 `meta/manifest.jsonl`。若要讀取單獨產生的清單，請將檔案命名為 `<content_id>.content-manifest.json`，將所在目錄傳給 `catalog_root`，並傳入 `ingest` 輸出的 ID。
+
+[本機示範](docs/quickstart.md)展示如何擷取在本機產生的測試影片。原始碼授權見 [LICENSE](LICENSE)。FFmpeg 需另行安裝。
