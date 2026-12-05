@@ -9,6 +9,8 @@ title: ReelSluice Desktop
 
 ![ReelSluice welcome screen showing Downloads, Library, Proxy, Agents, and Settings](images/desktop-welcome.png)
 
+[Watch the desktop and MCP demos](https://wchklaus97.github.io/reelsluice/docs/demos.html)
+
 ## English
 
 [Download ReelSluice for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0).

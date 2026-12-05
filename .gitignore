@@ -55,3 +55,7 @@ exports/
 *.m3u8
 
 /desktop/src-tauri/resources/bin/
+
+# Reviewed demo videos linked from the README
+!/docs/demos/desktop-demo.mp4
+!/docs/demos/mcp-demo.mp4

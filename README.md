@@ -8,6 +8,16 @@ ReelSluice is a local command-line tool for saving authorized HLS streams (`.m3u
 
 [Download for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [Desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html) · [Desktop source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
+## Watch the demos
+
+[![Play the desktop capture demo](docs/demos/desktop-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#desktop-demo)
+
+[Desktop demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#desktop-demo) · Capture a local HLS stream and save an MP4 and its ContentManifest.
+
+[![Play the MCP manifest lookup demo](docs/demos/mcp-poster.jpg)](https://wchklaus97.github.io/reelsluice/docs/demos.html#mcp-demo)
+
+[MCP demo](https://wchklaus97.github.io/reelsluice/docs/demos.html#mcp-demo) · Use `get_manifest` to read the metadata from that same capture.
+
 ## Install
 
 Install stable [Rust](https://www.rust-lang.org/tools/install) and [FFmpeg](https://ffmpeg.org/download.html). On macOS, Homebrew users can run `brew install ffmpeg`. On Windows, install the required Rust toolchain and make sure `ffmpeg.exe` is on PATH.
