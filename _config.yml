@@ -6,3 +6,4 @@ exclude:
   - Cargo.lock
   - crates
   - src
+  - desktop

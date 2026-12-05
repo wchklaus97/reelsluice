@@ -8,6 +8,10 @@ layout: default
 
 ReelSluice 是运行在本机的命令行工具，可以把有权保存的 HLS 流（`.m3u8`）保存为 MP4，并为本地媒体生成 JSON 清单。项目包含 Rust 库、本机代理和 MCP 服务。网站提供使用文档，捕获在你的电脑上执行。
 
+## 桌面应用
+
+[下载 Apple 芯片版](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [桌面使用指南](https://wchklaus97.github.io/reelsluice/docs/desktop.html#简体中文) · [桌面源代码](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
+
 ## 安装
 
 安装稳定版 [Rust](https://www.rust-lang.org/tools/install) 和 [FFmpeg](https://ffmpeg.org/download.html)。macOS 用户可通过 Homebrew 运行 `brew install ffmpeg`。Windows 用户需要安装 Rust 所需的工具链，并将 `ffmpeg.exe` 加入 PATH。

@@ -27,14 +27,20 @@ exports/
 *.mov
 *.mkv
 *.webm
-*.ts
+/downloads/**/*.ts
 *.zip
 *.tar.gz
 
 # Private Serre project material
 /config/
 /deploy/
-/desktop/
+/desktop/node_modules/
+/desktop/ui/dist/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+/desktop/channels/
+/desktop/inventory/
+/desktop/ship-batches/
 /resources/bin/
 /scripts/
 /skills/
@@ -47,3 +53,5 @@ exports/
 /.jekyll-cache/
 /.bundle/
 *.m3u8
+
+/desktop/src-tauri/resources/bin/
