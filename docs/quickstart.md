@@ -26,8 +26,8 @@ In a second terminal, capture the stream and write its local manifest. Stop the 
 在第二個終端機擷取影片並寫入清單。完成後按 Ctrl+C 停止伺服器。
 
 ```sh
-open-hls hls http://127.0.0.1:8765/test.m3u8 -o downloads/test.mp4
-open-hls ingest --from-file downloads/test.mp4
+reelsluice hls http://127.0.0.1:8765/test.m3u8 -o downloads/test.mp4
+reelsluice ingest --from-file downloads/test.mp4
 ffprobe -v error -show_entries format=duration -of default=nw=1 downloads/test.mp4
 ```
 

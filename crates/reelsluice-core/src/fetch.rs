@@ -35,7 +35,7 @@ impl FetchContext {
         let mut map = HeaderMap::new();
         map.insert(
             USER_AGENT,
-            HeaderValue::from_str(&self.user_agent).unwrap_or(HeaderValue::from_static("open-hls")),
+            HeaderValue::from_str(&self.user_agent).unwrap_or(HeaderValue::from_static("reelsluice")),
         );
         if let Ok(v) = HeaderValue::from_str(page_url) {
             map.insert(REFERER, v);
@@ -57,7 +57,7 @@ impl FetchContext {
         let mut map = HeaderMap::new();
         map.insert(
             USER_AGENT,
-            HeaderValue::from_str(&self.user_agent).unwrap_or(HeaderValue::from_static("open-hls")),
+            HeaderValue::from_str(&self.user_agent).unwrap_or(HeaderValue::from_static("reelsluice")),
         );
         if let Some(ref referer) = self.referer {
             if let Ok(v) = HeaderValue::from_str(referer) {

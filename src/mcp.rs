@@ -8,8 +8,8 @@ use std::net::TcpStream;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use open_hls_core::hls::{self, FetchContext};
-use open_hls_core::ingest::find_manifest_entry;
+use reelsluice_core::hls::{self, FetchContext};
+use reelsluice_core::ingest::find_manifest_entry;
 
 const DEFAULT_UA: &str =
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -21,7 +21,7 @@ const TOOLS: &[(&str, &str)] = &[
     ),
     (
         "proxy_status",
-        "Check if the Open HLS HLS reverse proxy is reachable (bind?, default 127.0.0.1:3033)",
+        "Check if the ReelSluice HLS reverse proxy is reachable (bind?, default 127.0.0.1:3033)",
     ),
     (
         "get_manifest",
@@ -114,7 +114,7 @@ fn handle_request(req: &RpcRequest) -> Result<Option<RpcResponse>> {
         "initialize" => json!({
             "protocolVersion": "2024-11-05",
             "capabilities": { "tools": {} },
-            "serverInfo": { "name": "open-hls", "version": env!("CARGO_PKG_VERSION") }
+            "serverInfo": { "name": "reelsluice", "version": env!("CARGO_PKG_VERSION") }
         }),
         "tools/list" => json!({
             "tools": TOOLS.iter().map(|(name, desc)| json!({
@@ -239,10 +239,10 @@ fn proxy_status_tool(args: &Value) -> Result<String> {
         .with_context(|| format!("invalid bind address: {bind}"))?;
     match TcpStream::connect_timeout(&addr, Duration::from_millis(800)) {
         Ok(_) => Ok(format!(
-            "proxy reachable at {bind}. Start with: open-hls proxy --bind {bind} --referer <origin>"
+            "proxy reachable at {bind}. Start with: reelsluice proxy --bind {bind} --referer <origin>"
         )),
         Err(e) => anyhow::bail!(
-            "proxy not running at {bind} ({e}). Run: open-hls proxy --bind {bind} --referer <site-origin>"
+            "proxy not running at {bind} ({e}). Run: reelsluice proxy --bind {bind} --referer <site-origin>"
         ),
     }
 }

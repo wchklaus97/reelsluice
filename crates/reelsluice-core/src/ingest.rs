@@ -58,7 +58,7 @@ pub fn ingest_from_file(opts: IngestOptions) -> Result<ContentManifest> {
             poster: None,
         },
         provenance: ContentProvenance {
-            worker_version: format!("open-hls-core {}", env!("CARGO_PKG_VERSION")),
+            worker_version: format!("reelsluice-core {}", env!("CARGO_PKG_VERSION")),
             completed_at: chrono::Utc::now().to_rfc3339(),
         },
         series: None,

@@ -1,16 +1,16 @@
 [workspace]
 resolver = "2"
-members = ["crates/open-hls-core", "."]
+members = ["crates/reelsluice-core", "."]
 
 [package]
-name = "open-hls"
+name = "reelsluice"
 version = "0.1.1"
 edition = "2021"
-description = "Open HLS — HLS (m3u8) capture and download"
+description = "ReelSluice — HLS (m3u8) capture and download"
 license = "MIT"
 
 [dependencies]
-open-hls-core = { path = "crates/open-hls-core" }
+reelsluice-core = { path = "crates/reelsluice-core" }
 anyhow = "1"
 axum = "0.8"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls", "gzip", "brotli", "deflate", "stream", "cookies"] }

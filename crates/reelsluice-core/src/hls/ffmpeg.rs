@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use super::resolve::FetchContext;
 
 fn ffmpeg_use_faststart(output: &Path) -> bool {
-    match std::env::var("OPEN_HLS_FFMPEG_FASTSTART").as_deref() {
+    match std::env::var("REELSLUICE_FFMPEG_FASTSTART").as_deref() {
         Ok("0") | Ok("false") | Ok("no") => false,
         Ok("1") | Ok("true") | Ok("yes") => true,
         _ => !output.starts_with("/Volumes/"),
@@ -20,14 +20,14 @@ fn ffmpeg_use_faststart(output: &Path) -> bool {
 }
 
 fn meta_cache_dir() -> Option<PathBuf> {
-    std::env::var_os("OPEN_HLS_CACHE_DIR")
+    std::env::var_os("REELSLUICE_CACHE_DIR")
         .filter(|path| !path.is_empty())
         .map(PathBuf::from)
-        .or_else(|| Some(std::env::temp_dir().join("open-hls")))
+        .or_else(|| Some(std::env::temp_dir().join("reelsluice")))
 }
 
 fn ffmpeg_stage_volume() -> bool {
-    match std::env::var("OPEN_HLS_FFMPEG_STAGE_VOLUME").as_deref() {
+    match std::env::var("REELSLUICE_FFMPEG_STAGE_VOLUME").as_deref() {
         Ok("0") | Ok("false") | Ok("no") => false,
         Ok("1") | Ok("true") | Ok("yes") => true,
         _ => true,
@@ -49,21 +49,21 @@ fn ffmpeg_work_output(final_output: &Path) -> Result<(PathBuf, bool)> {
 }
 
 fn ffmpeg_timeout_secs() -> u64 {
-    std::env::var("OPEN_HLS_FFMPEG_TIMEOUT_SECS")
+    std::env::var("REELSLUICE_FFMPEG_TIMEOUT_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(7200)
 }
 
 fn ffmpeg_no_output_secs() -> u64 {
-    std::env::var("OPEN_HLS_FFMPEG_NO_OUTPUT_SECS")
+    std::env::var("REELSLUICE_FFMPEG_NO_OUTPUT_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(120)
 }
 
 fn ffmpeg_stall_secs() -> u64 {
-    std::env::var("OPEN_HLS_FFMPEG_STALL_SECS")
+    std::env::var("REELSLUICE_FFMPEG_STALL_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(180)
@@ -106,7 +106,7 @@ fn run_ffmpeg(
             let _ = child.kill();
             let _ = child.wait();
             return Err(anyhow!(
-                "ffmpeg exceeded OPEN_HLS_FFMPEG_TIMEOUT_SECS ({})",
+                "ffmpeg exceeded REELSLUICE_FFMPEG_TIMEOUT_SECS ({})",
                 ffmpeg_timeout_secs()
             ));
         }
@@ -147,7 +147,7 @@ fn run_ffmpeg(
 static VOLUME_FILE_COPY: Mutex<()> = Mutex::new(());
 
 fn volume_mkdir_timeout_secs() -> u64 {
-    std::env::var("OPEN_HLS_VOLUME_WRITE_TIMEOUT_SECS")
+    std::env::var("REELSLUICE_VOLUME_WRITE_TIMEOUT_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(90)
@@ -200,14 +200,14 @@ fn destination_matches_staged(staged: &Path, final_output: &Path) -> bool {
 }
 
 fn volume_copy_timeout_secs() -> u64 {
-    std::env::var("OPEN_HLS_VOLUME_COPY_TIMEOUT_SECS")
+    std::env::var("REELSLUICE_VOLUME_COPY_TIMEOUT_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(3600)
 }
 
 fn volume_copy_stall_secs() -> u64 {
-    std::env::var("OPEN_HLS_VOLUME_COPY_STALL_SECS")
+    std::env::var("REELSLUICE_VOLUME_COPY_STALL_SECS")
         .ok()
         .and_then(|s| s.parse().ok())
         .unwrap_or(180)
@@ -221,7 +221,7 @@ fn run_volume_cp(staged: &Path, final_output: &Path) -> Result<()> {
         .ok_or_else(|| anyhow!("no parent for {}", final_output.display()))?;
     create_dir_all_timed(parent)?;
     let tmp = parent.join(format!(
-        ".open-hls-{:x}.part",
+        ".reelsluice-{:x}.part",
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_nanos())
@@ -242,7 +242,7 @@ fn run_volume_cp(staged: &Path, final_output: &Path) -> Result<()> {
     let poll = Duration::from_secs(5);
     let hard_limit = Duration::from_secs(volume_copy_timeout_secs());
     let stall_secs = if target_len < 1_048_576 {
-        std::env::var("OPEN_HLS_VOLUME_COPY_STALL_SECS_SMALL")
+        std::env::var("REELSLUICE_VOLUME_COPY_STALL_SECS_SMALL")
             .ok()
             .and_then(|s| s.parse().ok())
             .unwrap_or(45)
@@ -260,7 +260,7 @@ fn run_volume_cp(staged: &Path, final_output: &Path) -> Result<()> {
             let _ = child.kill();
             let _ = child.wait();
             return Err(anyhow!(
-                "volume cp exceeded OPEN_HLS_VOLUME_COPY_TIMEOUT_SECS ({})",
+                "volume cp exceeded REELSLUICE_VOLUME_COPY_TIMEOUT_SECS ({})",
                 volume_copy_timeout_secs()
             ));
         }

@@ -1,8 +1,8 @@
 [package]
-name = "open-hls-core"
+name = "reelsluice-core"
 version = "0.1.1"
 edition = "2021"
-description = "Open HLS core — HLS capture and manifests"
+description = "ReelSluice core — HLS capture and manifests"
 license = "MIT"
 
 [dependencies]

@@ -2,21 +2,21 @@
 layout: default
 ---
 
-# Open HLS
+# ReelSluice
 
 [English](README.md) · 简体中文 · [繁體中文](README.zh-Hant.md)
 
-Open HLS 是运行在本机的命令行工具，可以把有权保存的 HLS 流（`.m3u8`）保存为 MP4，并为本地媒体生成 JSON 清单。项目包含 Rust 库、本机代理和 MCP 服务。网站提供使用文档，捕获在你的电脑上执行。
+ReelSluice 是运行在本机的命令行工具，可以把有权保存的 HLS 流（`.m3u8`）保存为 MP4，并为本地媒体生成 JSON 清单。项目包含 Rust 库、本机代理和 MCP 服务。网站提供使用文档，捕获在你的电脑上执行。
 
 ## 安装
 
 安装稳定版 [Rust](https://www.rust-lang.org/tools/install) 和 [FFmpeg](https://ffmpeg.org/download.html)。macOS 用户可通过 Homebrew 运行 `brew install ffmpeg`。Windows 用户需要安装 Rust 所需的工具链，并将 `ffmpeg.exe` 加入 PATH。
 
 ```sh
-git clone https://github.com/wchklaus97/open-hls.git
-cd open-hls
+git clone https://github.com/wchklaus97/reelsluice.git
+cd reelsluice
 cargo install --locked --path .
-open-hls --help
+reelsluice --help
 ffmpeg -version
 ```
 
@@ -27,18 +27,18 @@ ffmpeg -version
 把示例网址换成你有权保存的 HLS 播放列表，也可以提供 HTML 中含有 HLS 链接的网页。
 
 ```sh
-open-hls hls "https://example.com/master.m3u8" --resolve-only
-open-hls hls "https://example.com/master.m3u8" -o downloads/video.mp4
-open-hls ingest --from-file downloads/video.mp4
+reelsluice hls "https://example.com/master.m3u8" --resolve-only
+reelsluice hls "https://example.com/master.m3u8" -o downloads/video.mp4
+reelsluice ingest --from-file downloads/video.mp4
 ```
 
 最后一条命令会在视频旁写入 `downloads/video.content-manifest.json`，记录文件路径、大小和来源等信息。分享前请检查清单中的本机路径和来源网址。若已通过 Captae 或其他浏览器工具保存文件，直接用 `ingest` 导入该文件即可。
 
-来源要求指定页面地址时可用 `--referer`。用 `--via-proxy` 通过本机代理捕获，或用 `open-hls proxy --bind 127.0.0.1:3033` 单独启动代理。代理应仅监听本机地址。避免将凭据或签名网址写入共享日志或命令历史。
+来源要求指定页面地址时可用 `--referer`。用 `--via-proxy` 通过本机代理捕获，或用 `reelsluice proxy --bind 127.0.0.1:3033` 单独启动代理。代理应仅监听本机地址。避免将凭据或签名网址写入共享日志或命令历史。
 
 ## 连接 MCP 客户端
 
-将 `open-hls`（Windows 为 `open-hls.exe`）的绝对路径设为 stdio 服务命令，参数为 `["mcp", "--stdio"]`。可用工具包括 `capture_hls`、`proxy_status` 和 `get_manifest`。
+将 `reelsluice`（Windows 为 `reelsluice.exe`）的绝对路径设为 stdio 服务命令，参数为 `["mcp", "--stdio"]`。可用工具包括 `capture_hls`、`proxy_status` 和 `get_manifest`。
 
 `get_manifest` 可按 ID 读取已有目录中的 `meta/manifest.jsonl`。若读取单独生成的清单，把它命名为 `<content_id>.content-manifest.json`，将所在目录传给 `catalog_root`，并传入 `ingest` 输出的 ID。
 

@@ -1,7 +1,7 @@
 mod mcp;
 
-use open_hls_core::{hls, proxy};
-use open_hls_core::ingest::{ingest_from_file, IngestOptions};
+use reelsluice_core::{hls, proxy};
+use reelsluice_core::ingest::{ingest_from_file, IngestOptions};
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
@@ -12,7 +12,7 @@ const DEFAULT_UA: &str =
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 #[derive(Parser)]
-#[command(name = "open-hls", about = "Open HLS — resolve m3u8 and download HLS to MP4")]
+#[command(name = "reelsluice", about = "ReelSluice — resolve m3u8 and download HLS to MP4")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -108,7 +108,7 @@ fn main() -> Result<()> {
         }
         Commands::Mcp { stdio } => {
             if !stdio {
-                anyhow::bail!("use: open-hls mcp --stdio");
+                anyhow::bail!("use: reelsluice mcp --stdio");
             }
             mcp::run_stdio()
         }
