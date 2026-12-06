@@ -20,7 +20,7 @@ title: ReelSluice compatibility
 | Akamai CDN | Earlier playlist checks passed on selected public HLS endpoints | Treat this as endpoint-level evidence. |
 | Dailymotion | Earlier playlist check passed on one public linear HLS endpoint | Treat this as endpoint-level evidence. |
 | Your own HLS server | Saved a generated local stream in the desktop app and read its manifest over MCP | Follow the [local walkthrough](quickstart.md). |
-| Captae and other browser downloaders | Tested the local-file ingest workflow | Save the file in the browser tool, then run `reelsluice ingest --from-file <path>`. |
+| Browser extensions and other downloaders | Tested the local-file ingest workflow | Save the file in the browser tool, then run `reelsluice ingest --from-file <path>`. |
 
 The historical extended catalog recorded **2,280 successful playlist checks across 2,997 entries**. Entries can contain several samples from the same service. The named results here describe the specific tested samples. Dedicated extraction for YouTube, Vimeo, TikTok, Instagram, and Twitch is unverified in this release.
 
