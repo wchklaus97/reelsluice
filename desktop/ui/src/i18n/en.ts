@@ -88,15 +88,16 @@ const en: Record<string, string> = {
   "welcome.steps.referer": "Referer",
   "welcome.steps.workflow": "Workflow",
   "welcome.referer.diagram": "Watch page → Referer → CDN",
-  "welcome.captae.heading": "Captae",
-  "welcome.reelsluice.heading": "ReelSluice",
+  "welcome.capture.heading": "HLS Capture & Local Files",
+  "welcome.reelsluice.heading": "Manifests & MCP",
   "welcome.step1.title": "What is Referer?",
   "welcome.step1.body":
     "Referer is the source page URL many CDNs expect in the HTTP Referer header. It should match the site you opened the watch page on—not the .m3u8 file URL.",
-  "welcome.step2.title": "Captae and ReelSluice",
-  "welcome.step2.captae": "Captae saves media inside the browser.",
+  "welcome.step2.title": "How ReelSluice fits together",
+  "welcome.step2.capture":
+    "Resolve watch pages or .m3u8 URLs to MP4, or ingest existing local video files.",
   "welcome.step2.reelsluice":
-    "ReelSluice indexes local media as ContentManifest and exposes tools via MCP for agents.",
+    "ReelSluice indexes local media as ContentManifest JSON and exposes tools via MCP for agents.",
   "welcome.step3.title": "Ready",
   "welcome.step3.body": "Open Downloads, paste a watch URL, set Referer if needed, then start.",
   "welcome.cta": "Get started",

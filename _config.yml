@@ -7,3 +7,4 @@ exclude:
   - crates
   - src
   - desktop
+  - target

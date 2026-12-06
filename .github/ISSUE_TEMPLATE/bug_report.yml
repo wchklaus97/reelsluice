@@ -1,0 +1,100 @@
+name: Bug report
+description: Report a bug in the ReelSluice CLI, core library, MCP server, or desktop app
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        - **Privacy reminder:** Do **not** paste private cookies, authentication headers, signed/expiring `.m3u8` URLs, or sensitive local file paths.
+        - **Security issues:** Please report vulnerabilities privately via [GitHub Security Advisories](https://github.com/wchklaus97/reelsluice/security/advisories/new) instead of opening a public issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of ReelSluice is affected?
+      options:
+        - CLI (`reelsluice hls / proxy / ingest`)
+        - MCP server (`reelsluice mcp --stdio`)
+        - Desktop app (`ReelSluice.app`)
+        - Core library (`reelsluice-core`)
+        - Documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux
+        - Windows
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: ReelSluice version or commit
+      description: e.g. `0.1.1`, `desktop-v0.1.0`, or output of `git rev-parse --short HEAD`
+      placeholder: "0.1.1"
+    validations:
+      required: true
+
+  - type: input
+    id: toolchain
+    attributes:
+      label: FFmpeg and Rust versions
+      description: Output of `ffmpeg -version` (first line) and `rustc --version` (if built from source)
+      placeholder: "ffmpeg 7.1, rustc 1.85.0"
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact CLI command/flags or Desktop UI steps. Use a public test stream or sanitized example URL.
+      placeholder: |
+        1. Run `reelsluice hls "https://example.com/master.m3u8" --via-proxy`
+        2. Observe error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or terminal output
+      description: Paste relevant output here. Redact any cookies, tokens, signed URLs, or personal paths first.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: This issue involves an authorized stream or a public/local test fixture (not DRM bypass or unauthorized access).
+          required: true
+        - label: I have redacted private cookies, credentials, signed URLs, and sensitive local paths from this report.
+          required: true

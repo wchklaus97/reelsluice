@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Report)
+    url: https://github.com/wchklaus97/reelsluice/security/advisories/new
+    about: Report security vulnerabilities privately via GitHub Security Advisories instead of opening a public issue.
+  - name: Documentation & Guides
+    url: https://wchklaus97.github.io/reelsluice/
+    about: Browse the quickstart, desktop guide, recorded demos, and compatibility notes.

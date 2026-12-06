@@ -1,4 +1,4 @@
-//! Minimal MCP server (JSON-RPC over stdio) for Cursor agents.
+//! Minimal MCP server (JSON-RPC over stdio) for AI agents and MCP hosts.
 
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
@@ -109,6 +109,15 @@ fn handle_request(req: &RpcRequest) -> Result<Option<RpcResponse>> {
     let id = req.id.clone();
     if req.id.is_none() {
         return Ok(None);
+    }
+    if let Some(version) = req.jsonrpc.as_deref() {
+        if version != "2.0" {
+            return Ok(Some(rpc_error(
+                id,
+                -32600,
+                &format!("unsupported jsonrpc version: {version}"),
+            )));
+        }
     }
     let result = match req.method.as_str() {
         "initialize" => json!({
@@ -256,4 +265,195 @@ fn get_manifest_tool(args: &Value) -> Result<String> {
     let asset_id = args.get("asset_id").and_then(|v| v.as_str());
     let v = find_manifest_entry(PathBuf::from(root).as_path(), content_id, asset_id)?;
     Ok(serde_json::to_string_pretty(&v)?)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use reelsluice_core::content_manifest::{
+        ContentAssets, ContentManifest, ContentProvenance, ContentSource, VideoAsset,
+    };
+    use std::fs;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn unique_temp_dir(label: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let dir = std::env::temp_dir().join(format!(
+            "reelsluice-mcp-test-{label}-{}-{nanos}",
+            std::process::id()
+        ));
+        fs::create_dir_all(&dir).expect("create temp test dir");
+        dir
+    }
+
+    fn parse_req(v: Value) -> RpcRequest {
+        serde_json::from_value(v).expect("parse RpcRequest")
+    }
+
+    #[test]
+    fn initialize_returns_server_info_and_capabilities() {
+        let req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {}
+        }));
+        let resp = handle_request(&req).unwrap().expect("response expected");
+        assert_eq!(resp.jsonrpc, "2.0");
+        assert_eq!(resp.id, json!(1));
+        assert!(resp.error.is_none());
+        let result = resp.result.expect("result expected");
+        assert_eq!(result["protocolVersion"], "2024-11-05");
+        assert_eq!(result["serverInfo"]["name"], "reelsluice");
+        assert_eq!(result["serverInfo"]["version"], env!("CARGO_PKG_VERSION"));
+        assert!(result["capabilities"]["tools"].is_object());
+    }
+
+    #[test]
+    fn tools_list_exposes_all_expected_tools() {
+        let req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": "list-1",
+            "method": "tools/list"
+        }));
+        let resp = handle_request(&req).unwrap().expect("response expected");
+        assert!(resp.error.is_none());
+        let tools = resp.result.unwrap()["tools"]
+            .as_array()
+            .expect("tools array")
+            .clone();
+        let names: Vec<&str> = tools
+            .iter()
+            .filter_map(|t| t["name"].as_str())
+            .collect();
+        assert_eq!(names, vec!["capture_hls", "proxy_status", "get_manifest"]);
+        for tool in &tools {
+            assert!(tool["description"].as_str().is_some_and(|d| !d.is_empty()));
+            assert_eq!(tool["inputSchema"]["type"], "object");
+        }
+    }
+
+    #[test]
+    fn ping_returns_empty_object() {
+        let req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": 42,
+            "method": "ping"
+        }));
+        let resp = handle_request(&req).unwrap().expect("response expected");
+        assert!(resp.error.is_none());
+        assert_eq!(resp.id, json!(42));
+        assert_eq!(resp.result, Some(json!({})));
+    }
+
+    #[test]
+    fn notification_without_id_returns_none() {
+        let req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "method": "ping"
+        }));
+        let resp = handle_request(&req).unwrap();
+        assert!(resp.is_none());
+    }
+
+    #[test]
+    fn unknown_method_returns_jsonrpc_method_not_found() {
+        let req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": 9,
+            "method": "nonexistent/method"
+        }));
+        let resp = handle_request(&req).unwrap().expect("response expected");
+        assert!(resp.result.is_none());
+        let err = resp.error.expect("error expected");
+        assert_eq!(err.code, -32601);
+        assert!(err.message.contains("unknown method: nonexistent/method"));
+    }
+
+    #[test]
+    fn invalid_jsonrpc_version_returns_invalid_request() {
+        let req = parse_req(json!({
+            "jsonrpc": "1.0",
+            "id": 10,
+            "method": "ping"
+        }));
+        let resp = handle_request(&req).unwrap().expect("response expected");
+        assert!(resp.result.is_none());
+        let err = resp.error.expect("error expected");
+        assert_eq!(err.code, -32600);
+        assert!(err.message.contains("unsupported jsonrpc version: 1.0"));
+    }
+
+    #[test]
+    fn tools_call_get_manifest_reads_standalone_and_reports_missing() {
+        let dir = unique_temp_dir("get-manifest");
+        let manifest = ContentManifest {
+            content_id: "sample-clip".to_string(),
+            created_at: "2025-01-01T00:00:00Z".to_string(),
+            source: ContentSource {
+                url: "https://example.com/watch/1".to_string(),
+                capture_method: "file_ingest".to_string(),
+                referer: Some("https://example.com/".to_string()),
+            },
+            duration_sec: Some(12.5),
+            assets: ContentAssets {
+                video: VideoAsset {
+                    uri: "/tmp/sample-clip.mp4".to_string(),
+                    bytes: 4096,
+                    sha256: None,
+                    codec: Some("h264".to_string()),
+                },
+                poster: None,
+            },
+            provenance: ContentProvenance {
+                worker_version: "reelsluice-core 0.1.1".to_string(),
+                completed_at: "2025-01-01T00:00:01Z".to_string(),
+            },
+            series: None,
+            policy: None,
+        };
+        let manifest_path = dir.join("sample-clip.content-manifest.json");
+        manifest.write_json(&manifest_path).unwrap();
+
+        let ok_req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {
+                "name": "get_manifest",
+                "arguments": {
+                    "catalog_root": dir.to_string_lossy(),
+                    "content_id": "sample-clip"
+                }
+            }
+        }));
+        let ok_resp = handle_request(&ok_req).unwrap().expect("response expected");
+        let ok_res = ok_resp.result.expect("result expected");
+        assert_eq!(ok_res["isError"], false);
+        let text = ok_res["content"][0]["text"].as_str().expect("text content");
+        let parsed: Value = serde_json::from_str(text).expect("valid JSON manifest text");
+        assert_eq!(parsed["content_id"], "sample-clip");
+        assert_eq!(parsed["assets"]["video"]["bytes"], 4096);
+
+        let missing_req = parse_req(json!({
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "get_manifest",
+                "arguments": {
+                    "catalog_root": dir.to_string_lossy(),
+                    "content_id": "does-not-exist"
+                }
+            }
+        }));
+        let missing_resp = handle_request(&missing_req).unwrap().expect("response expected");
+        let missing_res = missing_resp.result.expect("result expected");
+        assert_eq!(missing_res["isError"], true);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

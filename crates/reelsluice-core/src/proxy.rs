@@ -216,3 +216,95 @@ impl From<anyhow::Error> for AppError {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn test_state() -> ProxyState {
+        ProxyState {
+            ctx: FetchContext {
+                user_agent: "test-ua".to_string(),
+                referer: Some("https://example.com/".to_string()),
+                cookie: None,
+            },
+            bind: "127.0.0.1:3033".to_string(),
+            client: reqwest::Client::new(),
+        }
+    }
+
+    #[test]
+    fn segment_ext_recognizes_known_extensions_and_defaults_to_ts() {
+        assert_eq!(segment_ext("https://cdn.example.com/a/seg0.ts"), "ts");
+        assert_eq!(segment_ext("https://cdn.example.com/a/seg1.m4s?tok=1"), "m4s");
+        assert_eq!(segment_ext("https://cdn.example.com/a/init.mp4"), "mp4");
+        assert_eq!(segment_ext("https://cdn.example.com/a/enc.key?id=2"), "key");
+        assert_eq!(segment_ext("https://cdn.example.com/a/chunk.bin"), "ts");
+    }
+
+    #[test]
+    fn resolve_uri_handles_relative_and_absolute_urls() {
+        let base = Url::parse("https://cdn.example.com/hls/v1/index.m3u8").unwrap();
+        assert_eq!(
+            resolve_uri(&base, "seg001.ts").unwrap().as_str(),
+            "https://cdn.example.com/hls/v1/seg001.ts"
+        );
+        assert_eq!(
+            resolve_uri(&base, "https://other.example.com/x.m4s")
+                .unwrap()
+                .as_str(),
+            "https://other.example.com/x.m4s"
+        );
+    }
+
+    #[test]
+    fn rewrite_playlist_rewrites_media_segments_through_proxy() {
+        let state = test_state();
+        let base = Url::parse("https://cdn.example.com/stream/index.m3u8").unwrap();
+        let raw = "\
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:6
+#EXTINF:6.0,
+seg0.ts?token=abc
+#EXTINF:6.0,
+https://media.example.com/chunks/seg1.m4s
+#EXT-X-ENDLIST
+";
+        let rewritten = rewrite_playlist(&state, &base, raw).unwrap();
+        let expected0 = format!(
+            "http://127.0.0.1:3033/seg/s.ts?u={}",
+            urlencoding::encode("https://cdn.example.com/stream/seg0.ts?token=abc")
+        );
+        let expected1 = format!(
+            "http://127.0.0.1:3033/seg/s.m4s?u={}",
+            urlencoding::encode("https://media.example.com/chunks/seg1.m4s")
+        );
+        assert!(rewritten.contains(&expected0), "rewritten:\n{rewritten}");
+        assert!(rewritten.contains(&expected1), "rewritten:\n{rewritten}");
+    }
+
+    #[test]
+    fn rewrite_playlist_rewrites_master_variants_through_proxy() {
+        let state = test_state();
+        let base = Url::parse("https://cdn.example.com/hls/master.m3u8").unwrap();
+        let raw = "\
+#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=1280000,RESOLUTION=1280x720
+720p/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2560000,RESOLUTION=1920x1080
+https://alt.example.com/1080p.m3u8
+";
+        let rewritten = rewrite_playlist(&state, &base, raw).unwrap();
+        let expected_720 = format!(
+            "http://127.0.0.1:3033/playlist.m3u8?url={}",
+            urlencoding::encode("https://cdn.example.com/hls/720p/index.m3u8")
+        );
+        let expected_1080 = format!(
+            "http://127.0.0.1:3033/playlist.m3u8?url={}",
+            urlencoding::encode("https://alt.example.com/1080p.m3u8")
+        );
+        assert!(rewritten.contains(&expected_720), "rewritten:\n{rewritten}");
+        assert!(rewritten.contains(&expected_1080), "rewritten:\n{rewritten}");
+    }
+}

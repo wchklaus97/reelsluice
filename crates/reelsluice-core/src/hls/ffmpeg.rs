@@ -497,3 +497,28 @@ fn ffmpeg_on_path(name: &str) -> Option<PathBuf> {
     }
     None
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn proxy_playlist_url_encodes_origin() {
+        let got = proxy_playlist_url(
+            "127.0.0.1:3033",
+            "https://cdn.example.com/hls/master.m3u8?a=1&b=2",
+        );
+        assert_eq!(
+            got,
+            "http://127.0.0.1:3033/playlist.m3u8?url=https%3A%2F%2Fcdn.example.com%2Fhls%2Fmaster.m3u8%3Fa%3D1%26b%3D2"
+        );
+    }
+
+    #[test]
+    fn default_output_path_points_to_downloads_open_hls() {
+        assert_eq!(
+            default_output_path("https://example.com/watch"),
+            PathBuf::from("downloads").join("open_hls.mp4")
+        );
+    }
+}
