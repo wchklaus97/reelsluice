@@ -2,8 +2,13 @@
 name = "reelsluice-core"
 version = "0.1.1"
 edition = "2021"
-description = "ReelSluice core — HLS capture and manifests"
+description = "ReelSluice core — HLS resolution, loopback proxy, FFmpeg capture, and ContentManifest catalogs"
 license = "MIT"
+repository = "https://github.com/wchklaus97/reelsluice"
+homepage = "https://wchklaus97.github.io/reelsluice/"
+readme = "../../README.md"
+keywords = ["hls", "m3u8", "ffmpeg", "proxy", "video"]
+categories = ["multimedia::video"]
 
 [dependencies]
 base64 = "0.22"

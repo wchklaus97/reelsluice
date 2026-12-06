@@ -5,7 +5,7 @@ title: ReelSluice compatibility
 
 # ReelSluice compatibility
 
-[Watch the individual platform recordings](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · [Desktop guide](desktop.md)
+[Watch the individual platform recordings](https://wchklaus97.github.io/reelsluice/docs/demos.html#platform-demo) · [Desktop guide](desktop.md) · [Architecture](architecture.md) · [ContentManifest schema](content-manifest.md)
 
 ## Streaming sources
 

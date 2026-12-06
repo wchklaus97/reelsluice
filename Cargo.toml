@@ -6,8 +6,13 @@ members = ["crates/reelsluice-core", "."]
 name = "reelsluice"
 version = "0.1.1"
 edition = "2021"
-description = "ReelSluice — HLS (m3u8) capture and download"
+description = "ReelSluice — HLS (m3u8) capture, loopback reverse proxy, ContentManifest catalog, and MCP server"
 license = "MIT"
+repository = "https://github.com/wchklaus97/reelsluice"
+homepage = "https://wchklaus97.github.io/reelsluice/"
+readme = "README.md"
+keywords = ["hls", "m3u8", "ffmpeg", "mcp", "video"]
+categories = ["command-line-utilities", "multimedia::video"]
 
 [dependencies]
 reelsluice-core = { path = "crates/reelsluice-core" }

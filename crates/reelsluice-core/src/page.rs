@@ -63,3 +63,40 @@ pub fn manifest_from_data_uri(data_uri: &str) -> Result<String> {
         .context("decode base64 manifest")?;
     String::from_utf8(bytes).context("manifest is not UTF-8")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use base64::Engine;
+
+    #[test]
+    fn manifest_from_data_uri_decodes_base64_playlist() {
+        let playlist = "#EXTM3U\n#EXT-X-TARGETDURATION:10\nseg0.ts\n#EXT-X-ENDLIST\n";
+        let encoded = base64::engine::general_purpose::STANDARD.encode(playlist);
+        let uri = format!("data:application/x-mpegURL;base64,{encoded}");
+        assert_eq!(manifest_from_data_uri(&uri).unwrap(), playlist);
+    }
+
+    #[test]
+    fn manifest_from_data_uri_rejects_invalid_inputs() {
+        assert!(manifest_from_data_uri("data:application/x-mpegURL,not-base64").is_err());
+        assert!(manifest_from_data_uri("data:application/x-mpegURL;base64,!!!invalid!!!").is_err());
+    }
+
+    #[test]
+    fn normalize_candidate_resolves_relative_and_decodes_entities() {
+        let base = Url::parse("https://watch.example.com/episodes/1").unwrap();
+        assert_eq!(
+            normalize_candidate(r#""/hls/master.m3u8?a=1&amp;b=2""#, &base).unwrap(),
+            "https://watch.example.com/hls/master.m3u8?a=1&b=2"
+        );
+        assert_eq!(
+            normalize_candidate("https://cdn.example.com/v.m3u8?x=1&amp;y=2", &base).unwrap(),
+            "https://cdn.example.com/v.m3u8?x=1&y=2"
+        );
+        assert_eq!(
+            normalize_candidate("data:application/x-mpegURL;base64,QUJD", &base).unwrap(),
+            "data:application/x-mpegURL;base64,QUJD"
+        );
+    }
+}

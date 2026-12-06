@@ -45,19 +45,23 @@ enum Commands {
     },
     /// Run HLS reverse proxy (rewrite m3u8 + segment URLs through this host)
     Proxy {
+        /// Local bind address (keep on loopback such as 127.0.0.1:3033)
         #[arg(long, default_value = "127.0.0.1:3033")]
         bind: String,
+        /// Referer header forwarded to upstream CDN requests
         #[arg(long)]
         referer: Option<String>,
+        /// Cookie header forwarded to upstream CDN requests
         #[arg(long)]
         cookie: Option<String>,
     },
-    /// MCP server for Cursor (JSON-RPC over stdio)
+    /// Run MCP server (JSON-RPC over stdio) for AI agents and MCP hosts
     Mcp {
+        /// Run JSON-RPC server over stdin/stdout
         #[arg(long)]
         stdio: bool,
     },
-    /// Write ContentManifest JSON from a local video file (e.g. Captae download)
+    /// Write ContentManifest JSON from a local video file
     Ingest {
         /// Local video file path
         #[arg(long)]
@@ -65,18 +69,25 @@ enum Commands {
         /// ContentManifest output path (default: alongside video)
         #[arg(short, long)]
         output: Option<PathBuf>,
+        /// Original source URL (default: file://<path>)
         #[arg(long)]
         source_url: Option<String>,
+        /// Original Referer header URL
         #[arg(long)]
         referer: Option<String>,
+        /// Capture method recorded in manifest source metadata
         #[arg(long, default_value = "file_ingest")]
         capture_method: String,
+        /// Optional title recorded in series metadata
         #[arg(long)]
         title: Option<String>,
+        /// Optional series identifier recorded in series metadata
         #[arg(long)]
         series_id: Option<String>,
+        /// Optional episode number recorded in series metadata
         #[arg(long)]
         episode_num: Option<u32>,
+        /// Optional license/policy tag recorded in policy metadata
         #[arg(long)]
         policy_license: Option<String>,
     },

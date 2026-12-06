@@ -38,7 +38,7 @@ exports/
 *.zip
 *.tar.gz
 
-# Private Serre project material
+# Desktop build artifacts and local workspace overrides
 /config/
 /deploy/
 /desktop/node_modules/

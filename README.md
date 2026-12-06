@@ -1,8 +1,12 @@
 # ReelSluice
 
+[![Rust CI](https://github.com/wchklaus97/reelsluice/actions/workflows/ci.yml/badge.svg)](https://github.com/wchklaus97/reelsluice/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Desktop Release](https://img.shields.io/badge/Desktop-v0.1.0-brightgreen.svg)](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0)
+
 English · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md)
 
-ReelSluice is a local command-line tool for saving authorized HLS streams (`.m3u8`) as MP4 and creating JSON manifests for local media. It includes a Rust library, a loopback proxy and an MCP server. The documentation website is static. Capture runs on your computer.
+ReelSluice is a local command-line tool for saving authorized HLS streams (`.m3u8`) as MP4 and creating JSON manifests for local media. It includes a Rust library, a loopback proxy, a stdio MCP server, and a macOS desktop app. The documentation website is static. Capture runs on your computer.
 
 ## Why ReelSluice
 
@@ -13,9 +17,11 @@ Beyond running raw `ffmpeg`, ReelSluice packages the surrounding workflow:
 - **Structured `ContentManifest` metadata:** writes JSON sidecars (`content_id`, source URL, file size, provenance, optional series/policy fields) for local media catalogs.
 - **MCP server & desktop app:** lets AI agents (`capture_hls`, `proxy_status`, `get_manifest`) or the macOS desktop app run captures and read metadata without loading large video files into chat context.
 
+See [Architecture](docs/architecture.md) for how the Rust core library, CLI, loopback proxy, MCP server, and desktop app fit together, and [ContentManifest Schema](docs/content-manifest.md) for the full JSON reference.
+
 ## Desktop app
 
-[Download for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [Desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html) · [Desktop source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
+[Download for Apple silicon](https://github.com/wchklaus97/reelsluice/releases/tag/desktop-v0.1.0) · [Desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html) · [Desktop dev README](desktop/README.md) · [Desktop source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
 ## Verified streaming platforms
 
@@ -52,6 +58,15 @@ ffmpeg -version
 
 If your shell cannot find the executable, add Cargo's bin directory to PATH. It is usually `~/.cargo/bin` on macOS/Linux and `%USERPROFILE%\.cargo\bin` on Windows.
 
+## CLI commands and key flags
+
+| Command | Purpose | Key flags |
+| --- | --- | --- |
+| `reelsluice hls <url>` | Resolve a watch page or `.m3u8` URL and save MP4 | `-o, --output <path>` (default `downloads/open_hls.mp4`), `--referer <url>`, `--cookie <value>`, `--resolve-only`, `--via-proxy`, `--proxy-bind <addr>` (default `127.0.0.1:3033`) |
+| `reelsluice proxy` | Run a standalone loopback HLS reverse proxy | `--bind <addr>` (default `127.0.0.1:3033`), `--referer <url>`, `--cookie <value>` |
+| `reelsluice ingest` | Write a `ContentManifest` JSON from a local video file | `--from-file <path>` (required), `-o, --output <path>`, `--source-url <url>`, `--referer <url>`, `--capture-method <name>` (default `file_ingest`), `--title <text>`, `--series-id <id>`, `--episode-num <n>`, `--policy-license <license>` |
+| `reelsluice mcp` | Start the JSON-RPC 2.0 MCP server over stdio | `--stdio` (required) |
+
 ## Capture and index media
 
 Replace the example URL with an HLS playlist you have permission to save. You can also supply a page containing an HLS URL in its HTML.
@@ -62,7 +77,7 @@ reelsluice hls "https://example.com/master.m3u8" -o downloads/video.mp4
 reelsluice ingest --from-file downloads/video.mp4
 ```
 
-The last command writes `downloads/video.content-manifest.json` beside the video. It records information such as the local path, file size and provenance. Inspect the manifest before sharing it because it can include local paths and source URLs. If a browser extension or another downloader has already saved the file, start with `ingest` and point it to that file.
+The last command writes `downloads/video.content-manifest.json` beside the video. It records information such as the local path, file size, and provenance. Inspect the manifest before sharing it because it can include local paths and source URLs. If a browser extension or another downloader has already saved the file, start with `ingest` and point it to that file.
 
 ### Example ContentManifest
 
@@ -88,7 +103,7 @@ The last command writes `downloads/video.content-manifest.json` beside the video
 }
 ```
 
-Use `--referer` when an authorized source requires its page URL. To use the built-in loopback proxy during capture, add `--via-proxy`. To start a standalone proxy, run `reelsluice proxy --bind 127.0.0.1:3033`. Keep the proxy on loopback and avoid putting credentials or signed URLs in shared logs or shell history.
+Use `--referer` when an authorized source requires its page URL. To use the built-in loopback proxy during capture, add `--via-proxy`. To start a standalone proxy, run `reelsluice proxy --bind 127.0.0.1:3033`. Keep the proxy on loopback and avoid putting credentials or signed URLs in shared logs or shell history. See the full [ContentManifest schema](docs/content-manifest.md) for all fields and catalog lookup rules.
 
 ## Connect an MCP client
 
@@ -113,11 +128,23 @@ Configure a stdio MCP server with the absolute path to `reelsluice` (or `reelslu
 
 `get_manifest` can read an existing catalog's `meta/manifest.jsonl` by ID. For a standalone ContentManifest, store the file as `<content_id>.content-manifest.json` inside the directory passed as `catalog_root` and pass the ID emitted by `ingest`.
 
+## Troubleshooting & FAQ
+
+- **FFmpeg not found on PATH:** Install FFmpeg (`brew install ffmpeg` on macOS, your distro package manager on Linux, or place `ffmpeg.exe` on `PATH` on Windows), or point ReelSluice to a specific binary with `FFMPEG=/path/to/ffmpeg`.
+- **CDN returns HTTP 403 or drops headers:** Pass `--referer <page-url>` (and `--cookie` if an authorized session requires it). If the CDN rejects direct FFmpeg requests across redirects or segments, add `--via-proxy` so the local loopback proxy attaches headers on every upstream playlist and segment request.
+- **macOS Gatekeeper blocks the desktop `.dmg` preview:** The `desktop-v0.1.0` Apple silicon build is ad-hoc signed without Apple notarization. After dragging `ReelSluice.app` to Applications, open **System Settings → Privacy & Security** and click **Open Anyway** (or right-click **ReelSluice.app** and choose **Open**).
+- **`get_manifest` cannot find a standalone manifest:** By default, `reelsluice ingest --from-file downloads/video.mp4` writes `downloads/video.content-manifest.json` (using the video filename stem). Standalone `get_manifest` lookups look for `<catalog_root>/<content_id>.content-manifest.json` (or a matching row in `<catalog_root>/meta/manifest.jsonl`). Copy or save the sidecar with `-o` using the `content_id` printed by `ingest`.
+
 ## Repository layout
 
-- `crates/reelsluice-core/` — Rust library (`hls`, `proxy`, `ingest`, `content_manifest`, `page`, `fetch`)
+- `crates/reelsluice-core/` — Rust core library (`hls`, `proxy`, `ingest`, `content_manifest`, `page`, `fetch`)
 - `src/` — CLI (`reelsluice hls|proxy|ingest|mcp`) and stdio MCP server
-- `desktop/` — Tauri v2 + React/TypeScript desktop app (`Downloads`, `Library`, `Proxy`, `Agents`, `Settings`)
-- `docs/` — Desktop guide, compatibility notes, local walkthrough, and recorded demos
+- `desktop/` — Tauri v2 + React/TypeScript desktop app (`Downloads`, `Library`, `Proxy`, `Agents`, `Settings`); see [desktop/README.md](desktop/README.md)
+- `docs/` — [Architecture](docs/architecture.md), [ContentManifest schema](docs/content-manifest.md), [local walkthrough](docs/quickstart.md), [desktop guide](https://wchklaus97.github.io/reelsluice/docs/desktop.html), [compatibility notes](https://wchklaus97.github.io/reelsluice/docs/compatibility.html), and [recorded demos](https://wchklaus97.github.io/reelsluice/docs/demos.html)
 
-See the [local walkthrough](docs/quickstart.md) for a capture using a test clip generated on your machine. See [LICENSE](LICENSE) for the source license. FFmpeg is installed separately.
+## Documentation & community
+
+- [Architecture](docs/architecture.md) · [ContentManifest Schema](docs/content-manifest.md) · [Local Walkthrough](docs/quickstart.md)
+- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [License (MIT)](LICENSE)
+
+FFmpeg is installed separately.

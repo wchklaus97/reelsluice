@@ -1,10 +1,11 @@
 ---
 layout: default
+title: Local HLS walkthrough
 ---
 
 # Local HLS walkthrough / 本地演练 / 本機示範
 
-[English](https://wchklaus97.github.io/reelsluice/) · [简体中文](../README.zh-Hans.md) · [繁體中文](../README.zh-Hant.md)
+[English](https://wchklaus97.github.io/reelsluice/) · [简体中文](../README.zh-Hans.md) · [繁體中文](../README.zh-Hant.md) · [Architecture](architecture.md) · [ContentManifest schema](content-manifest.md)
 
 Generate a two-second HLS test clip with FFmpeg. In the first terminal, start a local server. Requires Python 3 in addition to the tools in the installation guide.
 
@@ -27,6 +28,7 @@ In a second terminal, capture the stream and write its local manifest. Stop the 
 
 ```sh
 reelsluice hls http://127.0.0.1:8765/test.m3u8 -o downloads/test.mp4
+reelsluice hls http://127.0.0.1:8765/test.m3u8 --via-proxy -o downloads/test-proxy.mp4
 reelsluice ingest --from-file downloads/test.mp4
 ffprobe -v error -show_entries format=duration -of default=nw=1 downloads/test.mp4
 ```

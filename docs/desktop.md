@@ -5,7 +5,7 @@ title: ReelSluice Desktop
 
 # ReelSluice Desktop
 
-[English](#english) · [简体中文](#简体中文) · [繁體中文](#繁體中文) · [Source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
+[English](#english) · [简体中文](#简体中文) · [繁體中文](#繁體中文) · [Architecture](architecture.md) · [Desktop dev README](https://github.com/wchklaus97/reelsluice/blob/main/desktop/README.md) · [Source](https://github.com/wchklaus97/reelsluice/tree/main/desktop)
 
 ![ReelSluice welcome screen showing Downloads, Library, Proxy, Agents, and Settings](images/desktop-welcome.png)
 

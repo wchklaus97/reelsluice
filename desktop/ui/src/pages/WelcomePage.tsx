@@ -37,8 +37,8 @@ export default function WelcomePage() {
           </section>
           <section className="welcome-wizard-pane">
             <h3>{tr("welcome.step2.title")}</h3>
-            <h4 className="welcome-subhead">{tr("welcome.captae.heading")}</h4>
-            <p className="welcome-body">{tr("welcome.step2.captae")}</p>
+            <h4 className="welcome-subhead">{tr("welcome.capture.heading")}</h4>
+            <p className="welcome-body">{tr("welcome.step2.capture")}</p>
             <h4 className="welcome-subhead">{tr("welcome.reelsluice.heading")}</h4>
             <p className="welcome-body">{tr("welcome.step2.reelsluice")}</p>
           </section>

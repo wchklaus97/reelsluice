@@ -3,7 +3,7 @@ layout: default
 title: ReelSluice demos
 ---
 
-[ReelSluice home](https://wchklaus97.github.io/reelsluice/) · [Desktop guide](desktop.md)
+[ReelSluice home](https://wchklaus97.github.io/reelsluice/) · [Desktop guide](desktop.md) · [Architecture](architecture.md) · [ContentManifest schema](content-manifest.md)
 
 # ReelSluice demos
 
